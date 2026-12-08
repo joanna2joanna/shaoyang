@@ -124,6 +124,16 @@
   footer a{color:var(--ink-3);border-bottom-color:var(--line-2);}
   footer a:hover{color:var(--accent);}
 
+  /* 四列对照表：不横向滚动，一屏显示 */
+  table.cmp4{min-width:0;table-layout:fixed;font-size:12px;line-height:1.55;}
+  table.cmp4 th,table.cmp4 td{padding:8px 9px;word-break:normal;overflow-wrap:anywhere;}
+  table.cmp4 th{font-size:11.5px;white-space:normal;}
+  table.cmp4 th:first-child,table.cmp4 td:first-child{width:66px;color:var(--ink-3);}
+  table.cmp4 th:nth-child(2),table.cmp4 td:nth-child(2),
+  table.cmp4 th:nth-child(3),table.cmp4 td:nth-child(3),
+  table.cmp4 th:nth-child(4),table.cmp4 td:nth-child(4){width:calc((100% - 66px) / 3);}
+  table.cmp4 td.num{font-size:11.5px;white-space:normal;}
+
   @media (max-width:900px){
     .wrap{grid-template-columns:1fr;gap:0;padding:0 18px;}
     aside{display:none;}
@@ -494,7 +504,7 @@
   <p>这三台不是演出，是街区。邵阳滨江带最终要落成的形态，更接近它们而不是《福地长歌》。</p>
 
   <div class="tablewrap">
-  <table>
+  <table class="cmp4">
     <thead><tr><th>维度</th><th>南岳里（衡阳）</th><th>榆树湾（怀化）</th><th>万楼·青年码头（湘潭）</th></tr></thead>
     <tbody>
       <tr><td>依托</td><td>南岳大庙与衡山的既有客流，街区把过境变成停留</td><td>老玻璃厂存量改造，没有天然客流，靠旅发大会开街</td><td>明代万楼 2013 年重建后闲置近十年，靠盘活存量起家</td></tr>
