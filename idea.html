@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>邵阳 · 思路集</title>
+<title>邵阳滨江 · 产业与边界</title>
 <style>
   :root{
     --paper:#fbfaf7;--ink:#1f1c19;--ink-2:#4a443d;--ink-3:#7a7269;
@@ -14,210 +14,197 @@
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
     font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 24px 110px;}
-  header{border-bottom:1px solid var(--line);padding:54px 0 34px;margin-bottom:44px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 110px;}
+  header{border-bottom:1px solid var(--line);padding:54px 0 34px;margin-bottom:40px;}
   .kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:14px;}
-  h1{font-size:34px;line-height:1.35;margin:0 0 14px;font-weight:700;}
-  .lede{font-size:16px;color:var(--ink-2);max-width:680px;margin:0;}
+  h1{font-size:33px;line-height:1.35;margin:0 0 14px;font-weight:700;}
+  .lede{font-size:16px;color:var(--ink-2);max-width:740px;margin:0;}
   h2{font-size:22px;margin:54px 0 6px;font-weight:700;display:flex;align-items:baseline;gap:10px;}
   h2 .no{font-size:12px;color:var(--accent);letter-spacing:.1em;font-weight:500;}
-  .sub{color:var(--ink-3);font-size:14px;margin:0 0 24px;max-width:680px;}
-  h3{font-size:16.5px;margin:30px 0 8px;font-weight:600;}
-  p{margin:0 0 15px;max-width:760px;}
-  ul,ol{margin:0 0 16px;padding-left:20px;max-width:760px;}
-  li{margin-bottom:7px;}
+  .sub{color:var(--ink-3);font-size:14px;margin:0 0 22px;max-width:720px;}
+  h3{font-size:17px;margin:34px 0 8px;font-weight:600;}
+  h4{font-size:14.5px;margin:20px 0 6px;font-weight:600;color:var(--ink-2);}
+  p{margin:0 0 14px;max-width:780px;}
+  ul,ol{margin:0 0 16px;padding-left:20px;max-width:780px;}
+  li{margin-bottom:6px;}
+  .tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.6;min-width:700px;}
+  th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  th{background:#f4f1ea;font-weight:600;font-size:11.5px;color:var(--ink-2);white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .tg{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:9px;background:var(--teal-soft);color:var(--teal);white-space:nowrap;}
+  .tr2{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;}
   .note{border-left:3px solid var(--accent);background:var(--accent-soft);
-    padding:15px 19px;margin:22px 0;font-size:14.5px;color:var(--ink-2);}
+    padding:14px 18px;margin:20px 0;font-size:14px;color:var(--ink-2);}
   .note.teal{border-left-color:var(--teal);background:var(--teal-soft);}
   .note.gold{border-left-color:var(--gold);background:var(--gold-soft);}
   .note b{color:var(--ink);}
-  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:24px 0;}
-  .case{border:1px solid var(--line);background:#fff;padding:20px 20px 18px;}
-  .case .src{font-size:11px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:6px;}
-  .case .name{font-size:17px;font-weight:700;margin-bottom:10px;}
-  .case .body{font-size:13.5px;color:var(--ink-2);line-height:1.75;}
-  .case .take{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2);font-size:13px;}
-  .case .take b{color:var(--accent);font-weight:600;}
-  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);}
-  table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.65;min-width:640px;}
-  th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
-  th{background:#f4f1ea;font-weight:600;font-size:12.5px;color:var(--ink-2);}
-  tr:last-child td{border-bottom:none;}
-  .principle{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0;}
-  .principle h4{margin:0 0 4px;font-size:15px;font-weight:600;}
-  .principle p{margin:0;font-size:14px;color:var(--ink-2);max-width:700px;}
-  .dont{padding-left:0;list-style:none;}
-  .dont li{padding:9px 0 9px 24px;position:relative;border-bottom:1px solid var(--line);font-size:14px;}
-  .dont li::before{content:"×";position:absolute;left:2px;top:9px;color:var(--accent);font-weight:700;}
+  .principle{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:16px 0;}
+  .principle h4{margin:0 0 4px;}
+  .principle p{margin:0;font-size:14px;color:var(--ink-2);}
   footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;font-size:12.5px;color:var(--ink-3);}
-  @media (max-width:900px){h1{font-size:27px;}h2{font-size:19px;}}
-  @media print{body{font-size:10.5pt;background:#fff;}.wrap{max-width:none;padding:0 12pt;}h2{page-break-after:avoid;}.case{page-break-inside:avoid;}}
+  @media (max-width:900px){h1{font-size:26px;}h2{font-size:19px;}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div class="kicker">邵阳 · 思路集</div>
-  <h1>游船与岸：八个案例</h1>
-  <p class="lede">八组案例，对着邵阳的约束筛过一遍：噪声时段、水源保护区、闸坝调度、城区八十万人、2027 年 6 月 9 日。</p>
+  <div class="kicker">邵阳滨江 · 产业与边界</div>
+  <h1>范围、产业、供需、边界</h1>
+  <p class="lede">四节：范围地图定位，产业按七类横向比，现状与供需盘点，边界条件列清。数据到哪一步标到哪一步，没公开的写未公开。</p>
 </header>
 
-<h2><span class="no">01</span>一句话命题</h2>
-<p>现在默认的方向是船上的人看岸上，只有一个观众。岸上的人也在看船、看船上的人，两个方向都有内容，才算完整的产品。</p>
+<h2><span class="no">01</span>范围地图</h2>
+<p class="sub">以上位规划的范围做底，标出三开的位置。本节只定位，不展开论证。</p>
 
-<div class="note">
-  <b>岸上看船，岸上的人因此有了停下来的理由。</b>不买票的人同样构成气氛；船的内容不必依赖大屏幕和高音喇叭，岸上的人本来就离得近。
-</div>
-
-<h2><span class="no">02</span>案例与可借之处</h2>
-<p class="sub">八组案例，一类做日常，一类做奇观。另有一节单独写麓湖。</p>
-
-<div class="cases">
-
-  <div class="case">
-    <div class="src">北京 · 后海与北海</div>
-    <div class="name">船娘、乐师、日常</div>
-    <div class="body">摇橹船一天几十趟，船娘唱曲，乐师伴奏，本地人路过看两眼，游客坐一趟。没有灯光秀，没有大屏，声音来自船娘和乐师。</div>
-    <div class="take"><b>可借：</b>原声演出与可重复的班次，邵阳禁扩音的时段正好适合这种做法。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">全球 · 主题公园</div>
-    <div class="name">迪士尼的演出船</div>
-    <div class="body">演出船是奇观，演完就散，一年只做几次。一年开两三百天的城市项目支付不起这种成本。</div>
-    <div class="take"><b>只借一点：</b>节庆那天可以做一次高光，平日走日常路线。两类不能混。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">德国 · 法兰克福</div>
-    <div class="name">博物馆河岸</div>
-    <div class="body">美因河两岸各成一条线，博物馆、步道、集市分布在两侧，桥是两岸之间的转换点。</div>
-    <div class="take"><b>可借：</b>明暗两条线并行，桥作节点。邵阳五座桥，每座桥下都是一个小场地。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">重庆 · 桥下空间</div>
-    <div class="name">桥下城市营地</div>
-    <div class="body">桥下遮阴避雨，白天没人晚上有人，成本极低。i 人有安静的角落，e 人有围坐的场子。</div>
-    <div class="take"><b>可借：</b>桥下是最便宜的可用空间。先查用地属性与结构安全，再谈设计。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">深圳 · 南头古城</div>
-    <div class="name">微改造加主理人</div>
-    <div class="body">不整体拆除，保留街巷肌理，用主理人小店填充，运营先行。</div>
-    <div class="take"><b>可借：</b>宝庆里与老城片区的改造逻辑。店铺统一管理、内容由主理人带来。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">福州 · 烟台山</div>
-    <div class="name">民国建筑、亮化、餐饮</div>
-    <div class="body">整片街区当一个产品运营：建筑风貌把人引来，夜间灯光延长停留，餐饮带来回头客。</div>
-    <div class="take"><b>反面参照：</b>全盘亮化在邵阳已被批评过。能学运营一体化，不学亮化手法。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">浙江 · 金华</div>
-    <div class="name">燕尾洲：与洪水为友</div>
-    <div class="body">二十六公顷洲头，拆硬堤改多级可淹梯田。堤底约二十年一遇，堤顶约五十年一遇，耐涝植被分区配置，挡墙兼步道，步行桥特大洪水仍可通行，最高平台放在二百年一遇水位以上。2014 年建成。</div>
-    <div class="take"><b>可借：</b>按洪水频率分标高，淹水写进设计。江心岛按这个逻辑做，就不怕季节性淹没。</div>
-  </div>
-
-  <div class="case">
-    <div class="src">广东 · 大地艺术节</div>
-    <div class="name">岛屿上的临展</div>
-    <div class="body">用可拆的装置与短期活动激活偏远场地，不新建房子，人流由内容带来。</div>
-    <div class="take"><b>可借：</b>江中岛只做临时构筑与季节活动，不做固定重资产。</div>
-  </div>
-
-</div>
-
-<h2><span class="no">03</span>六条设计原则</h2>
-
-<div class="principle">
-  <h4>一、双向观看</h4>
-  <p>岸上设观船位：北塔对岸、古城墙、三座桥上。这些位置不买票，但构成气氛。设计时先标出“哪几处站得住人、看得见船”。</p>
-</div>
-
-<div class="principle">
-  <h4>二、原声优先</h4>
-  <p>资江南路二十一点后禁扩音，二十一点前还要避开广场舞时段。这个限制反而给出路：船娘唱、武冈丝弦、竹笛、鼓，都不用电。声音不外推，人才会靠近。</p>
-</div>
-
-<div class="principle">
-  <h4>三、碎片化切口</h4>
-  <p>不做九十分钟一台大戏，沿线放五到八个五到十分钟的片段，错过一个也能看下一个。大戏一旦不好看整晚完蛋，碎片有两三个好看这一趟就值。</p>
-</div>
-
-<div class="principle">
-  <h4>四、按水位分层</h4>
-  <p>江心岛按五年、十年、二十年、五十年一遇划四条线。常水位以上放固定设施，低处只放可拆构筑，涨水时撤走即可。</p>
-</div>
-
-<div class="principle">
-  <h4>五、桥作节点</h4>
-  <p>五座跨江桥是天然的转换点与观景台。桥下空间先查用地属性，再决定做营地、市集还是演出点。</p>
-</div>
-
-<div class="principle">
-  <h4>六、把人放进水里</h4>
-  <p>岸上的人不只看船。在不接触水体的前提下，可以做观景平台、栈道、喷雾、浅水戏水区，市民的活动本身成为船上看到的景。真正下水的活动要放到一级保护区以外，并且限定在封闭、有救生、有水质检测的水域。赛事一年只有几天，日常活动能撑住两百多天。</p>
-</div>
-
-<h2><span class="no">附</span>麓湖：岛群、伊甸岛与水人节</h2>
-<p class="sub">麓湖不是一座岛，是一组岛。岛与岛之间靠船和步行桥连接，每个岛做一件事。这一节把三块拆开看。</p>
-
-<h3>岛群怎么分工</h3>
 <div class="tablewrap">
 <table>
-  <thead><tr><th>岛</th><th>规模与时间</th><th>做什么</th><th>收不收费</th></tr></thead>
+  <thead><tr><th>层</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><td>麓客岛</td><td>麓湖水城核心岛</td><td>亲子萌宠、草坪露营、艺术装置、荒野之国、云朵乐园、马术与滑雪体验</td><td>景区门票 30 元，可抵消费</td></tr>
-    <tr><td>伊甸岛</td><td>约 11,388 平方米，2024 年建成，业主万华，建筑大料建筑，景观因澈景观</td><td>玩水与婚庆：1500 平方米水上运动中心、光之教堂、无边泳池、白沙海滩、环湖步道</td><td>免费商业区</td></tr>
-    <tr><td>天府美食岛与 CPI 岛</td><td>—</td><td>前者做餐饮，后者做零售</td><td>免费</td></tr>
-    <tr><td>水人节</td><td>主节八月初三天；水人岛系列七月初到八月底每个周末，共 73 天</td><td>桨板竞速与拔河、跳水、漂浮、抓鸭子、水枪大战、漂浮市集、夜场电影与灯光</td><td>泼水票 58 元，畅玩票 98 元</td></tr>
-  </tbody>
-</table>
-</div>
-<p>岛与岛之间水路互通，船程约五分钟，另有步行桥连接。伊甸岛是爱心形状，跨湖桥上做成“丘比特之箭”，主打婚庆与写真；麓客岛偏亲子与露营，一动一静。</p>
-
-<h3>伊甸岛值得单独看</h3>
-<p>它只有一万一千多平方米，比很多城市的江心岛都小，但塞下了水上运动中心、礼堂、泳池、沙滩和餐厅。做法是把岛当成一件产品，不做大而全，把一个主题做透：来玩水的人、来拍婚纱的人、来喝酒看日落的人，各有一块地方。</p>
-<p>水上项目包括滑梯、滚筒、魔毯、桨板、摩托艇和高空跳台，跳台直接跳进湖里，被叫作“跳麓湖”。这一套在邵阳做不了，因为城区水域属饮用水源保护区，下水受限；能学的是岛的功能分区与婚庆、写真这类不接触水的用法。</p>
-
-<h3>能借的和不能借的</h3>
-<p>能借三件事。一是岛群分工，一岛一个主题，不把吃住玩全塞在一个岛上。二是船当岛间交通，游船同时承担通勤，这跟白天水上巴士是一回事。三是免费岛与收费岛并行，免费岛聚人气，收费岛做收入。</p>
-<p>不能直接搬的有三点。麓湖是新社区，居民消费能力与物业运营能力都在；邵阳是开放的城市水岸，管理成本更高；最要紧的是水源保护区。<strong>城区这一段有一级饮用水源保护区，法律禁止在区内旅游、游泳、垂钓，桨板、皮划艇这类接触水体的活动也做不了。</strong>亲水只能做成不接触水的形式：观景平台、栈道、喷泉、雾森。接触水的活动要放到一级区以外的水域，并且先把封闭管理、救援、水质检测三件事落实。</p>
-
-<div class="note gold">
-  <b>要先核三件事。</b>哪一段水面可以划为封闭活动区、下水点的水质与救援怎么配、这类活动的审批归哪个部门。这三件不清楚，活动只能停在纸面上。
-</div>
-
-<h2><span class="no">04</span>你现场看到的，已经能用了</h2>
-<div class="tablewrap">
-<table>
-  <thead><tr><th>观察</th><th>意味着什么</th><th>要补的数</th></tr></thead>
-  <tbody>
-    <tr><td>老船厂、北塔公园、二十六栋房子、滩涂都在政府手里</td><td>免去拆迁谈判，一期最可行的资产包</td><td>二十六栋房子属哪一片、能否连片使用</td></tr>
-    <tr><td>宝庆里、毛巾厂都有码头</td><td>两个现成落点，一期不用新建</td><td>码头结构与靠泊能力</td></tr>
-    <tr><td>双清公园晚上没灯</td><td>终点节点夜里是黑的，船到那里没内容</td><td>没灯是缺钱还是照明受限</td></tr>
-    <tr><td>山头公园白天人多</td><td>白天有自然客流，可承载岸上活动</td><td>日均人次、停留时长</td></tr>
-    <tr><td>白鹭、钓鱼佬</td><td>生态尚好、岸线仍有人用，是加分项</td><td>鸟类聚集段、钓鱼点位</td></tr>
-    <tr><td>江心岛季节性露出</td><td>只能做临展与可拆装置</td><td>露出天数、洪水频率位、淹没时长</td></tr>
+    <tr><td>上位规划底</td><td>宝庆印记文旅休闲区（资江一桥至雪峰大桥、两江汇合口）；宝庆古城历史风貌区约 1.32 平方公里；东风路街区控规把水府庙到双清公园定为仿古风情街区</td></tr>
+    <tr><td>资金来源</td><td>地方专项债、城市更新专项基金，具体额度待核</td></tr>
+    <tr><td>核心段</td><td>资江一桥至二桥的龙舟主赛段，加双清公园至宝庆里的水湾，两截相接</td></tr>
+    <tr><td>三开</td><td>开街在宝庆里，开赛在龙舟段，开游走两江水湾</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2><span class="no">05</span>不做的三件事</h2>
-<ul class="dont">
-  <li><b>不做全盘亮化。</b>安澜阁周边那一片金银色已经证明这条路走不通，再加只会更重。</li>
-  <li><b>不做一台大秀。</b>投资量级、演员编制、内容更新，三项都无法维持日常运营。</li>
-  <li><b>不复制高规格活动。</b>苏州那类晚宴由品牌出资、媒体推广，能借的是活动带场地的传播手法。</li>
+<h2><span class="no">02</span>产业分析</h2>
+<p class="sub">范围取张崀桂走廊与湖南其他有代表性的项目。每一类只说三件事：那里做了什么、投入产出多少、对邵阳意味着什么。</p>
+
+<h3>一、夜游与游船</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>湘江之上（衡阳）</td><td>游船光影剧，岸线串联石鼓书院与工业之光</td><td>1.52 亿元</td><td>10 至 12 公里，60 至 90 分钟，两船 80 座与 150 座</td><td>2025 年 2 月累计乘船约 2.5 万人次；规划预测年 10 万人次、年营收 1500 万元</td></tr>
+    <tr><td>福地长歌（怀化）</td><td>㵲水游船演艺，苗侗一家三代故事，12 个表演节点</td><td>近 1.2 亿元</td><td>4.8 至 5.2 公里，约 60 分钟</td><td>2025 年国庆日均客流为平日三倍；2026 年春节班班满座；缺全年客流</td></tr>
+    <tr><td>巫水河边月正圆（城步）</td><td>苗族水上数字夜游，四碗油茶串四段，崖壁放红色故事</td><td>6393 万元</td><td>2.6 公里，70 分钟，5 艘船加表演船</td><td>县域带动：2025 年城步接待 636.17 万人次、收入 63.33 亿元</td></tr>
+    <tr><td>赊月洞庭（岳阳）</td><td>南湖水上夜游，投影、无人机、无人驾驶游船、AR 舷窗</td><td>未公开</td><td>4.5 公里，约 60 分钟</td><td>未公开</td></tr>
+  </tbody>
+</table>
+</div>
+<p>四台的共同点：船票回不了本。衡阳那笔账最清楚，1500 万元年营收对 1.52 亿元投资，静态回收十年以上。差异只在内容能不能一句话说清、节庆能不能爆。</p>
+
+<h3>二、历史街区与夜间消费集聚区</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>南岳里（衡阳）</td><td>以国家级非遗南岳庙会为主题的美食街区，常态非遗演出</td><td>街区 1.3 亿元、90 亩；整体 2.2 亿元、532 亩</td><td>约 60 间商铺，100 多道地方美食，八大场景</td><td>2025 年全年 513 万人次；全年演出 7300 场；开业以来累计 900 万至 950 万，商户营业总额近 1 亿元</td></tr>
+    <tr><td>宝庆里（邵阳）</td><td>历史街区，2026 年获评省级夜间文旅消费集聚区，有花鼓戏、车马灯、打铁花</td><td>未公开</td><td>四至与面积待核</td><td>未公开，需向运营方取</td></tr>
+    <tr><td>大汉悦中心（邵阳）</td><td>首店加夜市摊位，悦夜街由 30 家扩至 50 家</td><td>未公开</td><td>城区核心商圈之一</td><td>同商圈内经营好于友阿与步步高</td></tr>
+  </tbody>
+</table>
+</div>
+<p>街区与游船的账完全不同。街区收入来自租金与抽成，客流靠日常；游船靠班次与节庆，客流不稳。邵阳做街区有本地样本，做游船没有。</p>
+
+<h3>三、工业遗址旅游</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>万楼青年码头（湘潭）</td><td>明代万楼闲置近十年后盘活，集装箱集市加摩天轮、海洋馆</td><td>6 亿元、407 亩，分三期</td><td>约 650 个集装箱、商业面积 1.3 万平方米、200 余家商铺</td><td>累计超 1000 万人次，营业总额超 1.2 亿元；夜间收入占八成；周边 3000 多亩土地增值约 15 亿元</td></tr>
+    <tr><td>榆树湾（怀化）</td><td>老玻璃厂改造，文商旅综合体，一县一特</td><td>5.6 亿元、168 亩</td><td>建面 3.65 至 5.26 万平方米，104 家商铺</td><td>开街首日 3 万，首周末 9 万；2025 年国庆 46.33 万、单日 12 万；缺全年客流</td></tr>
+    <tr><td>老船厂（邵阳）</td><td>拟改休憩空间，权属在政府</td><td>未定</td><td>待核</td><td>未启动</td></tr>
+  </tbody>
+</table>
+</div>
+<p>工业遗存的关键不在改造，在内容。万楼用集装箱把开业时间压到 154 天，先有现金流再谈二期；榆树湾用一县一特把 13 个县市区的物产装进街区。</p>
+
+<h3>四、历史建筑活化</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>今上岳阳楼（岳阳）</td><td>以《岳阳楼记》为纲的走读剧，游客扮读者穿越</td><td>0.46 亿元（媒体口径）</td><td>近 200 台投影，4 大剧场加 3 大诗境</td><td>每场百余人，旺季一天 6 至 7 场；平日上座九成以上</td></tr>
+    <tr><td>洞庭幻境（岳阳）</td><td>5D 生态剧场，盘活 2021 年停工的洞庭湖博物馆</td><td>未公开</td><td>—</td><td>与岳阳楼形成日观幻境、夜游名楼</td></tr>
+    <tr><td>北塔与水府庙（邵阳）</td><td>国保与省保，尚未系统活化</td><td>未定</td><td>—</td><td>未启动</td></tr>
+  </tbody>
+</table>
+</div>
+<p>岳阳楼那一台之所以成，是因为岳阳楼本身是国民级目的地，戏只负责把停留时间拉长。单靠一栋历史建筑，撑不住一台戏。</p>
+
+<h3>五、滨水岸线与码头改造</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>衡阳珠晖便民码头</td><td>浮码头结构，斜坡道加钢便桥加趸船</td><td>约 1000 万元</td><td>湘江东洲岛洲尾右岸，单点登船</td><td>2024 年 9 月投运，湘江之上唯一登船点</td></tr>
+    <tr><td>麓湖岛群（成都）</td><td>一岛一主题，船作岛间交通，水上与岸上互为景观</td><td>未公开</td><td>麓客岛、伊甸岛、美食岛、CPI 岛</td><td>伊甸岛约 1.1 万平方米，免费；麓客岛门票 30 元</td></tr>
+    <tr><td>邵阳港口规划</td><td>中心城区规划五处旅游客运码头</td><td>未定</td><td>梅子井、新渡口、小江湖半岛、体育新城、德星</td><td>尚未建设</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>六、水上运动与水上休闲</h3>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>项目</th><th>做了什么</th><th>投入</th><th>规模</th><th>经营结果</th></tr></thead>
+  <tbody>
+    <tr><td>天子湖国家水上国民休闲运动中心（邵阳县）</td><td>桨板、赛艇训练与国际赛，配度假区</td><td>约 2 亿元</td><td>有风无浪，河道直线 3 公里，坝差 9.8 米</td><td>连续四年国家级桨板赛；2026 年国际公开赛 514 名运动员；2025 年度假区 158 万人次、消费 1.58 亿元</td></tr>
+    <tr><td>麓湖水人节（成都）</td><td>夏季水上狂欢，铺成 73 天的周末活动</td><td>未公开</td><td>主节三天，系列每周末</td><td>门票 58 元与 98 元两档；项目由居民参与策划</td></tr>
+    <tr><td>市级龙舟大赛（邵阳）</td><td>城区资江一桥至西湖桥，500 米直道</td><td>未公开</td><td>38 支队伍、一千多名运动员</td><td>2026 年 6 月 21 日举办，时隔十年重启</td></tr>
+  </tbody>
+</table>
+</div>
+<p>水上运动在邵阳不是空白，重心在县域：天子湖做专业训练与国际赛，城区一年只办一次龙舟。城区可做的是观赏赛与大众体验，与天子湖错位。</p>
+
+<h3>七、其他可补的四类</h3>
+<ul>
+  <li><strong>投融资模式。</strong>专项债、城市更新基金、平台自投、社会资本跟投，各项目用了什么钱、期限多长、怎么还。与第一节的资金底图对应。</li>
+  <li><strong>古城与古镇复兴。</strong>凤凰、洪江古商城、里耶，看运营不看建筑：门票怎么收、商铺怎么管、居民怎么参与。</li>
+  <li><strong>驻场演艺。</strong>一年演几百场的常态演出，看演员编制、内容更新周期、票价结构，与游船演艺的账完全不同。</li>
+  <li><strong>集散与接驳。</strong>码头、公交、停车、步行怎么接，决定游客到达与离开的成本。</li>
 </ul>
 
+<h2><span class="no">03</span>现状资源、供需与对标</h2>
+<p class="sub">本节先记录。</p>
+
+<h4>现状资源</h4>
+<p>北塔、状元洲、双清亭、水府庙、宝庆古城墙、宝庆里、老船厂、毛巾厂、资江与邵水汇合口。老船厂、北塔公园、二十六栋房子与滩涂的权属在政府手里。</p>
+
+<h4>供需</h4>
+<p>夜间消费是全市发育最成熟的板块，八个省级夜间消费聚集示范区，宝庆里新获评省级夜间文旅消费集聚区。短板是吃为主、购为辅，文化体验、演艺、夜游偏少。城镇居民人均消费 18192.68 元，为全省平均的 73.4%，居第 13 位；发展型与享受型消费占比约两成，低于全省五个百分点。户籍 804 万、常住 621.7 万，返乡人群是峰值客源。赛事票根经济已成规模，七场主场带动消费 6.95 亿元。</p>
+
+<h4>对标建议</h4>
+<p>存量改造看万楼，统一运营看南岳里，一县一特看榆树湾，岛群分工与船行看麓湖。</p>
+
+<h2><span class="no">04</span>边界条件</h2>
+<p class="sub">哪些能挑战，哪些只能绕开，一条一条列。</p>
+
+<h4>一级水源保护区</h4>
+<p>三处取水口：桂花渡一级区为上游 1000 米至下游 200 米，城西为上游 1000 米至下游 500 米，工业街为北门口至取水口下游 100 米，陆域分别至纵深 50 米或防洪堤堤肩。区内禁止新建与供水无关的建设项目，禁止旅游、游泳、垂钓及其他可能污染的活动。</p>
+<p><strong>通航已获豁免，船可以穿行。</strong>受限的是餐饮、旅游活动与下水亲水。产品因此要分段：穿行段只通行与观景，体验段放在区外。</p>
+
+<h4>二级保护区</h4>
+<p>禁止新建、改建、扩建排放污染物的建设项目；旅游活动需采取防污措施。码头建设需过环评，施工期设防污屏、废水回用、不设排污口。</p>
+
+<h4>刚性规划</h4>
+<p>宝庆古城历史风貌区 1.32 平方公里；水府庙戏楼地段为高层严格控制区；北塔至古城墙为二级视廊，宽 30 米；东风路街区控规要求水府庙至双清做仿古风情街区。</p>
+
+<h4>夜航条件</h4>
+<p>缺夜航航标与岸上市政亮化。航标须由住建或海事部门建设与维护，建成前船不能夜航。</p>
+
+<h4>噪声时段</h4>
+<p>资江南路风光带 12:00 至 15:00、21:00 至次日 7:00 禁用扩音设备，有声演出的窗口为 19:00 至 21:00。</p>
+
+<div class="note gold">
+  <b>能挑战的两条。</b>取水口调整影响供水安全，涉及省级批复，周期以年计，只能列为争取事项。宝庆古城内的建筑高度与风貌管控属刚性，不能动；能争的是沿江界面与临时构筑的弹性。
+</div>
+
+<h2><span class="no">附</span>六条设计原则</h2>
+
+<div class="principle"><h4>一、双向观看</h4><p>岸上设观船位：北塔对岸、古城墙、三座桥上。这些位置不买票，但构成气氛。</p></div>
+<div class="principle"><h4>二、原声优先</h4><p>船娘唱、武冈丝弦、竹笛、鼓，都不用扩音。声音不外推，人才会靠近。</p></div>
+<div class="principle"><h4>三、碎片化切口</h4><p>不做九十分钟一台大戏，沿线放五到八个五到十分钟的片段，错过一个也能看下一个。</p></div>
+<div class="principle"><h4>四、按水位分层</h4><p>江心岛按五年、十年、二十年、五十年一遇划四条线，低处只放可拆构筑。江心岛已放弃作首期重点，这条留作二期参考。</p></div>
+<div class="principle"><h4>五、桥作节点</h4><p>五座跨江桥是天然的转换点与观景台。桥下空间先查用地属性，再决定做营地、市集还是演出点。</p></div>
+<div class="principle"><h4>六、把人放进水里</h4><p>岸上的人不只看船。不接触水体的前提下做观景平台、栈道、喷雾、浅水戏水区；下水的活动放到保护区外，限定在封闭、有救生、有水质检测的水域。</p></div>
+
 <footer>
-  思路集 · 2026 年 12 月 · 与《邵阳案头简报》《现场手册》配套 · 案例事实以公开资料为准，现场数据待核
+  整理 · 2026 年 12 月 · 产业数据以公开报道为准，未公开处已标注 · 与《邵阳案头简报》《规划依据》配套 · 设计联想另见 design.html
 </footer>
 
 </div>
