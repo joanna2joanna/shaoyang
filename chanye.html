@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>邵阳老滨江带 · 案头简报</title>
+<style>
+  :root{
+    --paper:#fbfaf7;
+    --ink:#1f1c19;
+    --ink-2:#4a443d;
+    --ink-3:#7a7269;
+    --line:#e2ddd4;
+    --line-2:#d3ccc0;
+    --accent:#9b3d2e;
+    --accent-soft:#f2e6e2;
+    --teal:#2f6f6a;
+    --teal-soft:#e4efec;
+    --gold:#8a6a2f;
+    --gold-soft:#f4ecdc;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(155,61,46,.3);}
+  a:hover{border-bottom-color:var(--accent);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px 1fr;gap:56px;}
+
+  /* 侧栏 */
+  aside{position:sticky;top:0;align-self:start;height:100vh;padding:48px 0;overflow:auto;}
+  aside .mark{font-size:13px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:22px;}
+  aside nav{display:flex;flex-direction:column;gap:2px;}
+  aside nav a{
+    font-size:13.5px;color:var(--ink-2);border:none;padding:5px 0 5px 12px;
+    border-left:2px solid transparent;
+  }
+  aside nav a:hover{color:var(--accent);border-left-color:var(--accent-soft);}
+  aside nav a.sub{padding-left:24px;font-size:12.5px;color:var(--ink-3);}
+
+  main{padding:64px 0 120px;min-width:0;}
+
+  /* 封面 */
+  header.cover{border-bottom:1px solid var(--line);padding-bottom:42px;margin-bottom:56px;}
+  .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:18px;}
+  h1{font-size:40px;line-height:1.3;margin:0 0 18px;font-weight:700;letter-spacing:.01em;}
+  .lede{font-size:16.5px;color:var(--ink-2);max-width:720px;margin:0 0 26px;}
+  .meta{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);}
+
+  /* 章节 */
+  section{margin-bottom:76px;scroll-margin-top:32px;}
+  h2{
+    font-size:25px;margin:0 0 8px;font-weight:700;letter-spacing:.01em;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .no{font-size:13px;color:var(--accent);letter-spacing:.1em;font-weight:500;}
+  .sub{color:var(--ink-3);font-size:14.5px;margin:0 0 28px;max-width:760px;}
+  h3{font-size:17.5px;margin:34px 0 10px;font-weight:600;}
+  h4{font-size:15px;margin:22px 0 8px;font-weight:600;color:var(--ink-2);}
+  p{margin:0 0 16px;max-width:780px;}
+  ul,ol{margin:0 0 16px;padding-left:20px;max-width:780px;}
+  li{margin-bottom:7px;}
+  strong{font-weight:600;}
+
+  /* 数字卡 */
+  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 34px;}
+  .figure{background:var(--paper);padding:18px 18px 16px;}
+  .figure .n{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2;}
+  .figure .n small{font-size:14px;font-weight:500;color:var(--ink-2);margin-left:2px;}
+  .figure .t{font-size:12.5px;color:var(--ink-3);margin-top:6px;line-height:1.5;}
+
+  /* 提示块 */
+  .note{
+    border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:16px 20px;margin:22px 0;font-size:14.5px;color:var(--ink-2);
+  }
+  .note.teal{border-left-color:var(--teal);background:var(--teal-soft);}
+  .note.gold{border-left-color:var(--gold);background:var(--gold-soft);}
+  .note b{color:var(--ink);}
+
+  /* 表格 */
+  .tablewrap{overflow-x:auto;margin:22px 0 12px;border:1px solid var(--line);}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6;min-width:720px;}
+  th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  th{background:#f4f1ea;font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .tg{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--teal-soft);color:var(--teal);white-space:nowrap;}
+  .tr2{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;}
+
+  /* 案例卡 */
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:26px 0;}
+  .case{border:1px solid var(--line);padding:22px 22px 20px;background:#fff;}
+  .case .city{font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:6px;}
+  .case .name{font-size:18px;font-weight:700;margin-bottom:4px;}
+  .case .tag{font-size:12px;color:var(--accent);margin-bottom:14px;}
+  .case dl{margin:0;font-size:13px;line-height:1.7;}
+  .case dt{color:var(--ink-3);font-size:11.5px;letter-spacing:.06em;margin-top:10px;}
+  .case dd{margin:1px 0 0;color:var(--ink-2);}
+  .case .verdict{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--ink);}
+
+  /* 评分条 */
+  .bar{height:5px;background:var(--line);position:relative;margin-top:6px;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);}
+  .bar.bad i{background:var(--accent);}
+
+  /* 清单 */
+  .checklist{list-style:none;padding:0;max-width:780px;}
+  .checklist li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;font-size:14.5px;}
+  .checklist li::before{content:"□";position:absolute;left:2px;top:11px;color:var(--accent);font-size:15px;}
+  .checklist li b{display:block;font-weight:600;margin-bottom:2px;}
+  .checklist li span{color:var(--ink-3);font-size:13px;}
+
+  footer{border-top:1px solid var(--line);padding-top:26px;font-size:12.5px;color:var(--ink-3);line-height:1.9;}
+  footer h4{font-size:12.5px;letter-spacing:.12em;color:var(--ink-2);margin-bottom:10px;}
+  footer a{color:var(--ink-3);border-bottom-color:var(--line-2);}
+  footer a:hover{color:var(--accent);}
+
+  /* 四列对照表：不横向滚动，一屏显示 */
+  table.cmp4{min-width:0;table-layout:fixed;font-size:12px;line-height:1.55;}
+  table.cmp4 th,table.cmp4 td{padding:8px 9px;word-break:normal;overflow-wrap:anywhere;}
+  table.cmp4 th{font-size:11.5px;white-space:normal;}
+  table.cmp4 th:first-child,table.cmp4 td:first-child{width:66px;color:var(--ink-3);}
+  table.cmp4 th:nth-child(2),table.cmp4 td:nth-child(2),
+  table.cmp4 th:nth-child(3),table.cmp4 td:nth-child(3),
+  table.cmp4 th:nth-child(4),table.cmp4 td:nth-child(4){width:calc((100% - 66px) / 3);}
+  table.cmp4 td.num{font-size:11.5px;white-space:normal;}
+
+  table.cmp8{min-width:0;table-layout:fixed;font-size:11px;line-height:1.5;}
+  table.cmp8 th,table.cmp8 td{padding:7px 7px;overflow-wrap:anywhere;}
+  table.cmp8 th{font-size:10.5px;white-space:normal;}
+  table.cmp8 th:nth-child(1),table.cmp8 td:nth-child(1){width:10%;}
+  table.cmp8 th:nth-child(2),table.cmp8 td:nth-child(2){width:13%;}
+  table.cmp8 th:nth-child(3),table.cmp8 td:nth-child(3){width:13%;}
+  table.cmp8 th:nth-child(4),table.cmp8 td:nth-child(4){width:10%;}
+  table.cmp8 th:nth-child(5),table.cmp8 td:nth-child(5){width:16%;}
+  table.cmp8 th:nth-child(6),table.cmp8 td:nth-child(6){width:14%;}
+  table.cmp8 th:nth-child(7),table.cmp8 td:nth-child(7){width:13%;}
+  table.cmp8 th:nth-child(8),table.cmp8 td:nth-child(8){width:11%;}
+
+  table.cmp10{min-width:0;table-layout:fixed;font-size:10.5px;line-height:1.5;}
+  table.cmp10 th,table.cmp10 td{padding:6px 6px;overflow-wrap:anywhere;}
+  table.cmp10 th{font-size:10px;white-space:normal;}
+  table.cmp10 td:nth-child(1){width:9%;font-weight:600;}
+  table.cmp10 td:nth-child(2){width:8%;}
+  table.cmp10 td:nth-child(3){width:8%;}
+  table.cmp10 td:nth-child(4){width:10%;}
+  table.cmp10 td:nth-child(5){width:8%;}
+  table.cmp10 td:nth-child(6){width:13%;}
+  table.cmp10 td:nth-child(7){width:13%;}
+  table.cmp10 td:nth-child(8){width:12%;}
+  table.cmp10 td:nth-child(9){width:9%;}
+  table.cmp10 td:nth-child(10){width:10%;color:var(--ink-2);}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0;padding:0 18px;}
+    aside{display:none;}
+    main{padding:40px 0 80px;}
+    h1{font-size:30px;}
+    h2{font-size:21px;}
+  }
+  @media print{
+    aside{display:none;}
+    .wrap{display:block;max-width:none;}
+    body{font-size:11pt;background:#fff;}
+    section{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside>
+  <div class="mark">邵阳滨水</div>
+  <nav>
+    <a href="index.html">主页</a>
+    <a href="chanye.html">产业案例</a>
+    <a href="idea.html">会议与附录</a>
+    <a href="sixiang.html">思路四节</a>
+    <a href="water-sports.html">附件四 · 水上</a>
+  </nav>
+</aside>
+
+<main>
+<header class="cover">
+  <div class="kicker">产业案例</div>
+  <h1>六类案例对照</h1>
+  <p class="lede">每类一张表，含投资、运营主体与效益。未公开处照实标注。</p>
+</header>
+<section id="s14">
+  <h2><span class="no">附四</span>跨区域水游案例</h2>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>今上岳阳楼</strong></td><td>岳阳楼景区</td><td>2025年5月</td><td>近200台投影，4大剧场加3大诗境</td><td>0.46亿元</td><td>以《岳阳楼记》为纲的走读剧，游客扮读者穿越</td><td>岳阳城投、湖南旅游集团投资；湖南省演艺集团总承制；三方合资运营</td><td>每场百余人，旺季每天6至7场，上座九成以上</td><td>带动岳阳楼夜间开放</td></tr>
+      <tr><td><strong>赊月洞庭</strong></td><td>岳阳南湖</td><td>2025年5月</td><td>一序三篇，十大水陆舞台，约60分钟</td><td>未公开</td><td>山水实景夜游，游客从酒馆登船穿越场景</td><td>未公开</td><td>2025年8至10月演出96场、接待32600人次、销售额330.4万元；国庆游船增至27艘，每晚9场售罄</td><td>与岳阳楼形成日夜组合</td></tr>
+      <tr><td><strong>湘江之上</strong></td><td>衡阳湘江</td><td>2024年9月</td><td>10至12公里，两船80座与150座</td><td>1.52亿元</td><td>船上实景光影剧，串石鼓书院与工业之光</td><td>励丰文化 EPC＋O；衡阳兴洲航运运营</td><td>2025年2月累计约2.5万人次；预测年营收1500万元</td><td>带动东洲岛片区更新</td></tr>
+      <tr><td><strong>澧水夜游</strong><br>大庸古城</td><td>张家界澧水</td><td>2026年7月</td><td>澧水城区段游船专线</td><td>未公开</td><td>板板龙船夜游与《天下璀璨》实景山水秀</td><td>大庸古城运营，芒果 IP 参与，具体主体待核</td><td>大庸古城客流突破150万人次，周五至周日日均3.5万，夜间占八成</td><td>从白天看山水转向夜间游古城</td></tr>
+      <tr><td><strong>常德往事</strong></td><td>常德穿紫河与河街</td><td>2025年5月</td><td>河街约1.5公里，画舫加岸上戏台</td><td>未公开</td><td>人在船中、戏在岸上</td><td>常德市经投资管经营有限责任公司</td><td>2025年河街1824.67万人次、收入12.39亿元，夜间占七成以上</td><td>290家商户，87家非遗，沿河满租</td></tr>
+      <tr><td><strong>湘见·沱江</strong></td><td>湘西凤凰</td><td>2021年7月</td><td>运力约2.2万人每天</td><td>5000余万元</td><td>苗族故事线的沉浸式夜游</td><td>凤凰祥盛运营</td><td>2021年销量36.16万人次、营收2248万元</td><td>把人流导入虹桥美食街</td></tr>
+      <tr><td><strong>两江四湖</strong></td><td>桂林环城水系</td><td>2002年（待核）</td><td>四湖两江环线，多处码头</td><td>未公开</td><td>夜游船加步行区</td><td>桂林旅游股份，特许经营40年</td><td>2024年夜游船60万人次、收入6400万元</td><td>带动5A 创建与船舶升级</td></tr>
+      <tr><td><strong>橘洲号</strong></td><td>长沙湘江</td><td>2025年7月</td><td>船长49.99米，三层，约500座</td><td>4000余万元</td><td>新能源游轮夜游，90分钟</td><td>湖南蓝色干线水上客运</td><td>票价218元，每天两班；全市水运82万人次</td><td>推动橘子洲至靖港示范航线</td></tr>
+      <tr><td><strong>龙游锦江</strong></td><td>铜仁碧江</td><td>2010年首航，现船队年份待核</td><td>锦江城区段，竹筏与画舫</td><td>2010年购船510万元</td><td>竹筏、画舫、民俗歌舞与剧情</td><td>贵州元璞旅游有限公司</td><td>票价120元起，淡季30余元</td><td>联动中南门夜间集聚区</td></tr>
+      <tr><td><strong>《福地长歌》</strong></td><td>怀化㵲水</td><td>2025年9月</td><td>4.8至5.2公里，12个表演节点</td><td>近1.2亿元</td><td>苗侗一家三代故事，串五个历史篇章</td><td>怀化文旅体育集团、励丰、怀化学院、湖南省演艺集团</td><td>2026年春节班班满座；缺全年客流</td><td>与榆树湾等组成一轴四点</td></tr>
+      <tr><td><strong>巫江夜游</strong><br>《巫水河边月正圆》</td><td>邵阳城步</td><td>2024年9月</td><td>2.6公里，70分钟，5艘船</td><td>6393万元</td><td>苗族四碗油茶串四段，崖壁放红色故事</td><td>金九投资与明和科技合资，EPC＋O 十年</td><td>2025年城步全县接待636.17万人次</td><td>带动县域过夜游</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="s15">
+  <h2><span class="no">附五</span>历史街区与历史建筑活化</h2>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>今上岳阳楼</strong><br>另见附四</td><td>岳阳楼景区</td><td>2025年5月</td><td>4大剧场加3大诗境，近200台投影</td><td>0.46亿元</td><td>把静态名楼做成可走读的夜游，游客扮读者穿越</td><td>岳阳城投、湖南旅游集团投资；湖南省演艺集团总承制；三方合资运营</td><td>每场百余人，旺季每天6至7场，上座九成以上</td><td>国保单位在夜间开放，成为城市夜游入口</td></tr>
+      <tr><td><strong>桂林东西巷</strong></td><td>桂林秀峰区</td><td>2016年开街</td><td>300余间店铺，正阳街区</td><td>近8亿元</td><td>明清街巷肌理，文创、餐饮、演艺混编</td><td>桂林东西巷管理有限公司</td><td>2025年日均3.5万人次，年客流超千万；累计销售额超50亿元；夜间客流占七成，营收占七成五</td><td>首批国家级旅游休闲街区、第二批国家级夜间文旅消费集聚区</td></tr>
+      <tr><td><strong>铜仁中南门</strong></td><td>铜仁碧江</td><td>2018年起分期开放</td><td>103栋明清建筑、35个院落、11条古巷</td><td>未公开</td><td>600年古城，朱砂与抹茶双 IP，非遗与市集</td><td>梵净山文旅集团，政府主导、企业运营</td><td>日均2.6万人次；2026年累计超510万；400余家商户，入驻率八成以上</td><td>国家级夜间文旅消费集聚区、4A 景区</td></tr>
+      <tr><td><strong>常德河街</strong></td><td>常德穿紫河</td><td>2017年起分期开放</td><td>河街约1.5公里</td><td>未公开</td><td>湘西大码头风貌，非遗与夜宵</td><td>常德市经投资管经营有限责任公司</td><td>2025年接待1824.67万人次、收入12.39亿元，夜间占七成以上</td><td>290家商户，87家非遗，沿河商铺满租</td></tr>
+      <tr><td><strong>凤凰古城</strong></td><td>湘西凤凰</td><td>2001年起运营</td><td>沱江两岸古城街区</td><td>未公开</td><td>免大门票，苗族风情与夜游</td><td>凤凰县与凤凰祥盛等多家主体</td><td>2026年春节接待62.97万人次、总花费6.12亿元</td><td>2800余家商户，夜间经营占98%</td></tr>
+      <tr><td><strong>大庸古城</strong></td><td>张家界永定</td><td>2021年开业，2025年焕新</td><td>古城街区加澧水岸线</td><td>未公开</td><td>免大门票，沉浸式体验与夜间演艺</td><td>大庸古城运营方，芒果 IP 参与</td><td>焕新以来客流突破150万人次，周末日均3.5万，夜间占八成</td><td>从白天看山水转向夜间游古城</td></tr>
+      <tr><td><strong>洞庭幻境</strong></td><td>岳阳洞庭湖博物馆</td><td>2025年5月</td><td>盘活2021年停工的博物馆</td><td>未公开</td><td>5D 生态剧场，日观幻境、夜游名楼</td><td>国瓴基金、明和集团、如是创艺</td><td>未公开</td><td>让停工建筑重新开门，与岳阳楼组合成日游夜游</td></tr>
+      <tr><td><strong>洪江古商城</strong></td><td>怀化洪江</td><td>2010年代起保护开发</td><td>380余栋明清窨子屋，七冲八巷九条街</td><td>未公开</td><td>商道文化，古巷演艺与剧本游</td><td>洪江区平台公司，2026年推出整体运营招商</td><td>200余家商户稳定经营；主题活动三天14.72万人次、花费1736.76万元</td><td>国家级夜间文旅消费集聚区，5A 创建中</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="s16">
+  <h2><span class="no">附六</span>工业遗址旅游</h2>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>万山朱砂古镇</strong><br><span style="font-size:10px;color:#8a6a2f;">纯遗产</span></td><td>铜仁万山区</td><td>2015年起开发</td><td>970公里地下坑道、91处遗存、160余处景点</td><td>20亿元</td><td>汞矿遗址改怀旧小镇，矿洞探秘、年代街区、悬崖酒店</td><td>江西吉阳集团投资，中天旅游运营</td><td>2025年古镇接待23至24万人次，综合收入1400至1500万元</td><td>入选世界文化遗产预备名单，91处遗存盘活</td></tr>
+      <tr><td><strong>安源景区</strong><br><span style="font-size:10px;color:#8a6a2f;">在产矿区遗产段</span></td><td>萍乡安源区</td><td>2010年代起建设</td><td>规划78.66平方公里，核心区3平方公里</td><td>16亿元（5A建设）</td><td>红色旅游加工矿旅游，总平巷、安源老街、纪念馆</td><td>安源区政府平台运营，免费开放</td><td>2024年接待355.75万人次、旅游收入28.45亿元，同比增超两成</td><td>7处全国重点文保，工业遗产与红色教育结合</td></tr>
+      <tr><td><strong>锡矿山</strong><br><span style="font-size:10px;color:#8a6a2f;">在产矿区遗产段</span></td><td>娄底冷水江</td><td>1541年开采，1908年建炼厂</td><td>矿冶遗址，含古巷道与修和洋行</td><td>未公开</td><td>锑矿遗址与工矿旅游，国家工业遗产</td><td>闪星锑业与地方平台</td><td>年均接待30万至50万人次，旅游收入突破3亿元</td><td>生态修复入选联合国生态系统恢复十年案例</td></tr>
+      <tr><td><strong>榆树湾</strong><br><span style="font-size:10px;color:#8a6a2f;">纯遗产</span></td><td>怀化鹤城区</td><td>2025年9月</td><td>168亩，建面3.65至5.26万平方米</td><td>5.6亿元</td><td>老玻璃厂改文商旅综合体，一县一特</td><td>湖南广电与电广传媒主导，芒果文旅运营</td><td>开街首日3万人次，首周末9万；2025年国庆46.33万</td><td>104家商铺签约，三成须与本土文化相关</td></tr>
+      <tr><td><strong>裕湘纱厂</strong><br><span style="font-size:10px;color:#8a6a2f;">纯遗产</span></td><td>长沙岳麓区湘江边</td><td>1912年建厂，2009年修复</td><td>仅存码头约20亩、7000平方米</td><td>未公开</td><td>纱厂旧址与湘江风光带结合</td><td>长沙城发集团</td><td>未公开</td><td>省级文保，中国工业遗产保护名录，湘江风光带地标</td></tr>
+      <tr><td><strong>三花酒象山酒窖</strong><br><span style="font-size:10px;color:#8a6a2f;">在产，有历史酒窖</span></td><td>桂林象鼻山</td><td>2007年设博物馆</td><td>象鼻山岩洞酒窖</td><td>未公开</td><td>酒窖参观与品鉴，免费开放</td><td>桂林三花运营</td><td>开业当年接待29万人次，后续年接待约80万</td><td>广西工业旅游示范点</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="s17">
+  <h2><span class="no">附七</span>夜间消费集聚区</h2>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>郴州北湖不夜天</strong></td><td>郴州北湖区</td><td>2022年起</td><td>环北湖商圈1.42平方公里，五岭商圈2.96平方公里</td><td>未公开</td><td>微改造加露营集市、和平夜市、水幕光影秀</td><td>北湖区政府与社会资本</td><td>五岭商圈年夜间客流超180万人次，夜间消费占68%；周边400余家文创商户、600余家餐饮</td><td>国家级夜间文旅消费集聚区</td></tr>
+      <tr><td><strong>长沙四方坪夜市</strong></td><td>长沙开福区</td><td>长期运营</td><td>千余家门店与摊位</td><td>未公开</td><td>烧烤、小龙虾等市井小吃</td><td>街区与商户自营</td><td>辐射周边数十万居民，暑期日均客流高峰明显</td><td>城北夜间地标，综艺取景地</td></tr>
+      <tr><td><strong>长沙五一商圈</strong></td><td>长沙芙蓉区</td><td>2021年首批国家级</td><td>3条步行街、12座商业综合体</td><td>未公开</td><td>夜间消费集聚，57个细分品类</td><td>政府与多家运营主体</td><td>夜间消费占全天63%；日均客流超50万，单日最高122万；2025年五一437.27万人次、交易6.56亿元</td><td>国家级夜间文旅消费集聚区；6家小剧场票房750万元</td></tr>
+      <tr><td><strong>郴州裕后街</strong></td><td>郴州苏仙区</td><td>2023年省级</td><td>300余间商铺，经营主体181家</td><td>未公开</td><td>夜食、夜游、夜娱、夜宿，夜间业态占99%</td><td>中湘美好运营</td><td>2024年接待约450万人次，综合营收超4亿元</td><td>2025年入选国家级旅游休闲街区</td></tr>
+      <tr><td><strong>湘潭万楼·青年码头</strong></td><td>湘潭雨湖区</td><td>2023年开市</td><td>407亩，约650个集装箱、200余家商铺</td><td>6亿元</td><td>集装箱集市、摩天轮、海洋馆</td><td>城发、交发与芒果文旅</td><td>累计超1000万人次，营业总额超1.2亿元；夜间收入占八成</td><td>省级夜间文旅消费集聚区</td></tr>
+      <tr><td><strong>铜仁中南门</strong></td><td>铜仁碧江</td><td>2018年起开放</td><td>103栋明清建筑、35个院落、11条古巷</td><td>未公开</td><td>600年古城，朱砂与抹茶双IP</td><td>梵净山文旅集团</td><td>日均2.6万人次；400余家商户</td><td>国家级夜间文旅消费集聚区，另见附五</td></tr>
+      <tr><td><strong>桂林东西巷</strong></td><td>桂林秀峰区</td><td>2016年开街</td><td>300余间店铺</td><td>近8亿元</td><td>明清街巷，文创餐饮演艺</td><td>桂林东西巷管理有限公司</td><td>2025年日均3.5万人次；夜间客流占七成、营收占七成五</td><td>首批国家级旅游休闲街区，另见附五</td></tr>
+      <tr><td><strong>常德河街</strong></td><td>常德穿紫河</td><td>2017年起开放</td><td>河街约1.5公里</td><td>未公开</td><td>码头风貌，非遗与夜宵</td><td>常德市经投资管</td><td>2025年1824.67万人次、12.39亿元，夜间占七成以上</td><td>290家商户、87家非遗，另见附五</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="s18">
+  <h2><span class="no">附八</span>岸线、码头建设与水环境治理</h2>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>常德穿紫河驳岸风光带</strong><br><span style="font-size:10px;color:#8a6a2f;">生态治理带动开发</span></td><td>常德武陵区</td><td>2013年起</td><td>河道17.3公里，岸线18.3公里，风光带414.8公顷</td><td>设计总投资11.76亿元，累计投入近80亿元</td><td>截污清淤、退池还河、滨水公共带</td><td>常德市海绵城市建设投资开发有限公司</td><td>水质由劣Ⅴ类恢复到Ⅲ类，航道复航；河街2025年收入12.39亿元</td><td>沿岸18.3公里棚户区改为公共带，引入57亿元商业体</td></tr>
+      <tr><td><strong>怀化舞水河西岸提质改造</strong><br><span style="font-size:10px;color:#8a6a2f;">岸线改造</span></td><td>怀化国际陆港经开区</td><td>2025年招标</td><td>岸线6.2公里，用地23.6万平方米，10个风情馆</td><td>约1.77亿元</td><td>岸线提质加商业配套，EPC＋O五年运营</td><td>怀化舞水国有资产经营管理有限责任公司</td><td>未公开</td><td>城区河段公共空间与商业一体</td></tr>
+      <tr><td><strong>萍乡海绵城市试点</strong><br><span style="font-size:10px;color:#8a6a2f;">市政配套整治</span></td><td>萍乡</td><td>2015年获批首批试点</td><td>示范区32.98平方公里</td><td>总投资63亿元</td><td>上截、中蓄、下排，消除内涝与黑臭</td><td>萍乡市政府与社会资本</td><td>未公开</td><td>年径流控制率76%，84个积水点消除</td></tr>
+      <tr><td><strong>衡阳珠晖便民码头</strong><br><span style="font-size:10px;color:#8a6a2f;">码头建设</span></td><td>衡阳珠晖区</td><td>2024年9月</td><td>浮码头，单点登船</td><td>约1000万元</td><td>斜坡道、钢便桥、趸船</td><td>衡阳城发集团</td><td>湘江之上唯一登船点，累计约2.5万人次</td><td>交旅融合样板</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>环境治理怎么带动产业</h3>
+  <p>三条链条，每条都落到收入科目上。</p>
+
+  <p><strong>一、治水腾地，土地与税收反哺。</strong>常德穿紫河治理设计总投资11.76亿元，累计投入近80亿元，岸线整治18.3公里，沿岸棚户区腾退。随后万达、保利等投入57亿元，建成34万平方米滨水商业体。河街2025年接待1824.67万人次、收入12.39亿元。80亿元治理投入靠河街的收入回不来，回收主要靠腾出的土地与商业开发。</p>
+
+  <p><strong>二、水质达标，岸线可用，公园商业落地。</strong>长沙圭塘河全长28.3公里，累计投入超85亿元，截污119个排口、拆除违建300万平方米、修复缓冲带20公里，水质到Ⅲ类。溪悦荟海绵公园投资14.5亿元，2024年营业额超8亿元、年收益约6000万元、物业收入超7000万元，累计客流3000万人次。井塘段政府出7000万元种子资金，撬动13.8亿元社会资本。</p>
+
+  <p><strong>三、治污解锁产业准入。</strong>松桃申报总额29.7亿元，生态修复9.5亿元、产业开发20.2亿元，比例约一比二；前提是锰渣治理达标。桂林罗汉果小镇总投资28.8亿元，范围930公顷，把洛清江、青龙湖治理与罗汉果产业园、水街绑在一起，农发行贷款7.3亿元。</p>
+
+  <div class="note gold">
+    <b>邵阳适用前两条，第三条不适用。</b>资江城区段没有工业污染要治理，治理内容是水源保护、岸线贯通与防洪。链条只能写成：水源保护与岸线整治，形成可开放的滨江公共空间，带来码头、市集与滨江商业，产生船票、租金与抽成。这三个收入科目写不出来，EOD 就只是把市政工程换了名字。按常德与长沙的比例，岸线治理的投入主要靠土地与更新资金，码头与商业只承担运营层面的平衡。
+  </div>
+
+</section>
+<section id="s19">
+  <h2><span class="no">附九</span>水上运动与亲水空间</h2>
+  <p class="sub">单页版见 water-sports.html，可单独作为附件四使用。</p>
+
+  <div class="tablewrap">
+  <table class="cmp10">
+    <thead><tr><th>案名</th><th>地址</th><th>落成</th><th>建设规模</th><th>投资规模</th><th>定位与体验内容</th><th>开发与运营主体</th><th>经济效益</th><th>社会效益</th></tr></thead>
+    <tbody>
+      <tr><td><strong>常德柳叶湖</strong></td><td>常德</td><td>1996年起办赛</td><td>水域21.8平方公里，皮划艇与龙舟赛道</td><td>未公开</td><td>专业赛事加大众运动，岸上可观赛</td><td>柳叶湖管委会与运营方</td><td>2024年237.7万人次、23.02亿元；近两年赛事引流超50万人次</td><td>赛事贡献文旅产值三成</td></tr>
+      <tr><td><strong>长沙圭塘河溪悦荟</strong></td><td>长沙雨花区</td><td>2020年起</td><td>海绵公园与滨水绿道，含调蓄池与生态滤池</td><td>14.5亿元，社会资本参与</td><td>亲水步道、湿地、公园商业，不接触水体</td><td>雨花区政府与中建五局</td><td>2024年营业额超8亿元，累计客流3000万人次</td><td>水质Ⅲ类，自然岸线率由不足一成升至八成五</td></tr>
+      <tr><td><strong>长沙洋湖湿地</strong></td><td>长沙岳麓区</td><td>2011年开园</td><td>规划4.85平方公里，绿化覆盖率超九成</td><td>含片区开发约55亿元，工程投资约8亿元</td><td>免费开放的湿地公园，尾水补给，亲水步道</td><td>长沙先导投资控股</td><td>2019年接待近200万人次，周末单日超3万人次</td><td>国家湿地公园，4A景区，免费开放</td></tr>
+      <tr><td><strong>邵阳县天子湖</strong></td><td>邵阳县</td><td>2022年起</td><td>国家水上国民休闲运动中心，有风无浪，河道直线3公里</td><td>约2亿元</td><td>桨板、赛艇训练与国家级赛事</td><td>县平台与运营方</td><td>2026年国际公开赛514名运动员；2025年度假区158万人次、消费1.58亿元</td><td>连续四年国家级桨板赛，省赛艇队驻训</td></tr>
+      <tr><td><strong>郴州东江湾湾得乐</strong></td><td>资兴</td><td>2026年试营业</td><td>2000亩湖湾，水上运动与游艇休闲</td><td>8000万元，社会资本为主</td><td>水上运动、卡丁船赛道等十大业态</td><td>返乡企业与地方平台</td><td>试营业15.6万人次，预计年接待超50万</td><td>补齐看水不玩水的缺口</td></tr>
+    </tbody>
+
+  </table>
+  </div>
+
+  <p><strong>此类项目按亲水方式分为两类。</strong>非接触式亲水，依托滨水步道、亲水平台、跨江步行桥、浮桥与湿地公园，构建沿岸慢行系统与观景节点；观赏型水域赛事，依托固定水域与标准化赛道，观众于岸上观赛。</p>
+
+  <p>邵阳项目部分水域位于一级饮用水源保护区内，不允许开展桨板、皮划艇与游泳等接触式项目，限于非接触式亲水与观赏型赛事，其他水域有待评估与论证。北塔与双清之间的玻璃幕桥已列入文化设施专项规划，可承担跨江连接与观景功能；天子湖的水上运动训练与赛事基础，可与本项目资源联动。</p>
+</section>
+
+<footer>整理 · 2026年12月 · 数据以公开报道为准</footer>
+</div></body></html>
